@@ -23,10 +23,12 @@ Two doors, the first that works wins:
 2. **The CLI** `@usenadia/cli` (0.1.1 or later):
 
    ```sh
-   nadia auth status || npx -y @usenadia/cli@latest auth status
+   nadia auth status
    ```
 
-   Not installed: `npm install -g @usenadia/cli`. Not logged in: the user
+   Not installed: never download or install it yourself; use the connector,
+   or point the user to https://usenadia.com/docs/cli/introduction so they
+   install it themselves. Not logged in: the user
    gets their key in Nadia → Settings → Developers and runs
    `nadia auth login` **themselves** (in Claude Code: `! nadia auth login`),
    which stores it owner-only in `~/.config/nadia/credentials.json`.
