@@ -1,7 +1,7 @@
 {
   "name": "nadia",
   "displayName": "Nadia",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Pilot Nadia (usenadia.com) from Claude: schedule-post schedules a post on your usual accounts (profile set once, the comment → DM automation chosen with the post), comment-to-dm poses that automation on an Instagram post already live. Nothing is sent without your yes on the plan.",
   "author": {
     "name": "Vincent Ventalon",
