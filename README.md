@@ -49,6 +49,73 @@ avec tes réseaux connectés. Ensuite, une des deux portes :
   brancher. C'est la seule adresse que le plugin contacte, et il ne contient ni script ni hook.
   [Politique de confidentialité](https://usenadia.com/privacy) · [Privacy policy](https://usenadia.com/en/privacy).
 
+## Ce que le serveur de Nadia peut faire
+
+Le plugin déclare le serveur MCP de Nadia (`https://app.usenadia.com/api/mcp-oauth`). Ses outils
+agissent sur tes vrais comptes, avec les droits de ton compte Nadia. Les deux skills n'en utilisent
+qu'une partie, mais une fois le plugin installé Claude les a tous. Les voici, en clair.
+
+**Lire** (ne change rien) : tes workspaces, tes comptes connectés et leurs règles, tes posts et ton
+calendrier, tes créneaux, ta médiathèque, tes idées, tes statistiques, tes commentaires, tes DM,
+tes avis Google, tes notifications, ton offre et ta facturation (`workspaceList`, `integrationList`,
+`integrationSchema`, `integrationTriggerTool`, `postsListTool`, `postEvergreenListTool`,
+`findSlotTool`, `scheduleSlotsGetTool`, `mediaList`, `contentListTool`, `videoPerformance`,
+`channelAnalyticsTool`, `analyticsHistoryTool`, `viewsPerDayTool`, `inboxItemsTool`,
+`inboxListTool`, `inboxReadTool`, `inboxPollTool`, `commentsListTool`, `automationList`,
+`automationRunsTool`, `webhooksListTool`, `notificationsListTool`, `subscriptionTool`,
+`hooksFormsTool`, `hooksSearchTool`).
+
+**Publier et envoyer** (visible par d'autres que toi) :
+
+- publier ou programmer un post sur tes réseaux, tout de suite ou à une date, le modifier, le
+  déplacer, le republier à intervalle régulier, approuver ou refuser le post d'un membre
+  (`integrationSchedulePostTool`, `postUpdateTool`, `postMoveTool`, `postEvergreenTool`,
+  `postApprovalTool`) ;
+- envoyer un DM sur Instagram ou Messenger, dans une conversation qui existe déjà : il est lu tout
+  de suite et ne se reprend pas (`inboxSendTool`) ;
+- commenter une publication, répondre en public à un commentaire, le masquer ou le réafficher
+  (`commentActTool`) ; répondre à un avis Google (`reviewReplyTool`) ;
+- poser, modifier, activer, mettre en pause ou relancer une automatisation « commente un mot →
+  DM » : une fois posée, elle répond et envoie des DM toute seule à ceux qui commentent le mot
+  (`automationManageTool`) ;
+- enregistrer, modifier, tester ou renvoyer un webhook : Nadia envoie alors tes événements à
+  l'adresse que tu donnes (`webhookManageTool`) ;
+- créer ou retirer sur Instagram le code de partenariat publicitaire d'un post (`postAdCodeTool`).
+
+**Supprimer** :
+
+- un post : programmé, il est annulé ; déjà publié, il est retiré de Nadia et reste en ligne, sauf
+  si tu demandes aussi sa suppression sur le réseau, qui est définitive (`postDeleteTool`) ;
+- un commentaire sur le réseau (`commentActTool`), ta réponse à un avis Google (`reviewReplyTool`) ;
+- une carte d'idée (`contentDeleteTool`), un modèle d'automatisation ou sa pose sur un post
+  (`automationManageTool`), un webhook (`webhookManageTool`) ;
+- un workspace : ses comptes et leurs posts passent dans un autre workspace, rien n'est déconnecté
+  (`workspaceDeleteTool`).
+
+**Écrire dans Nadia seulement** (rien ne sort sur un réseau) : envoyer un fichier dans ta
+médiathèque depuis une adresse ou ton ordinateur, le taguer, lui poser des sous-titres
+(`uploadFromUrlTool`, `createUploadUrl`, `confirmUpload`, `mediaTagTool`, `mediaSubtitleTool`),
+créer ou modifier une carte d'idée (`contentCreateTool`, `contentFromLinkTool`, `contentUpdateTool`,
+`contentTagTool`), changer tes créneaux (`scheduleSlotsSetTool`), marquer une ligne de la boîte de
+réception comme traitée (`inboxStateTool`), créer ou modifier un workspace (`workspaceCreateTool`,
+`workspaceUpdateTool`).
+
+**Payer** : aucun outil ne paie, n'achète ni ne change ton offre ; `subscriptionTool` lit
+seulement. Une seule dépense possible : sur X, un post avec un lien au-delà des dix inclus par mois
+consomme tes crédits X déjà achetés (0,20 $ le post), et il est refusé si le solde ne suffit pas.
+
+**Changer les accès** : aucun outil n'invite ni ne retire un membre, ne change un rôle, ne crée de
+clé d'API, ne déconnecte un compte. `integrationConnectLinkTool` fabrique un lien valable une heure
+qui t'amène sur la page d'autorisation du réseau : il ne connecte rien tant que tu n'as pas
+autorisé toi-même.
+
+**Ce qui attend ton « oui »** : par défaut, toute suppression se fait en deux appels, le premier ne
+fait rien et rend un aperçu de ce qui serait supprimé, le second agit après ton accord. Les autres
+écritures se font quand tu les demandes. Tu règles ça action par action dans Nadia → Settings → AI
+agents → Agent permissions
+([la doc](https://usenadia.com/docs/general/settings/agent-autonomy?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills)).
+Le détail de chaque outil : [la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
+
 ## Ton profil de publication
 
 La première fois que tu programmes un post, `schedule-post` te demande où tu postes
