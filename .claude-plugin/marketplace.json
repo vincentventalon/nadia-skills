@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "nadia",
-      "description": "Piloter Nadia depuis Claude Code, une skill par tâche : schedule-post (programmer un post sur tes comptes habituels, profil réglé une fois, avec l'automatisation commentaire → DM d'un coup), comment-to-dm (la poser sur un post Instagram déjà en ligne).",
-      "version": "0.4.3",
+      "description": "Piloter Nadia depuis Claude Code, une skill par tâche : schedule-post (programmer un post sur tes comptes, ceux de ton dernier post proposés d'office, avec l'automatisation commentaire → DM d'un coup), comment-to-dm (la poser sur un post Instagram programmé ou déjà en ligne). Les skills passent seulement par le serveur MCP de Nadia : aucune commande, aucun fichier écrit sur ta machine.",
+      "version": "0.4.4",
       "author": {
         "name": "Vincent Ventalon"
       },

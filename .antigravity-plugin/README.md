@@ -9,8 +9,8 @@ who comment a word under your Instagram post. This plugin lets your agent do it 
 
 | Component | What it does |
 |---|---|
-| `schedule-post` skill | Schedules a post on your usual accounts. The first time, it shows your workspaces and their accounts and you choose where you usually post; it does not ask again. It reads each network's rules, finds the next free slot and writes the text for each platform. On Instagram, it asks which "comment a word, get the link in DM" automation to put on the post. |
-| `comment-to-dm` skill | Puts the "comment a word, get the link in DM" automation on an Instagram post already live, checks that it took, and tells you who received the DM. |
+| `schedule-post` skill | Schedules a post on your accounts. It reads your workspaces and their accounts from Nadia each time and offers the accounts of your latest post first, so you rarely pick. It reads each network's rules, finds the next free slot and writes the text for each platform. On Instagram, it asks which "comment a word, get the link in DM" automation to put on the post. |
+| `comment-to-dm` skill | Puts the "comment a word, get the link in DM" automation on an Instagram post scheduled or already live, checks that it took, and tells you who received the DM. |
 | `nadia` MCP server | `https://app.usenadia.com/api/mcp-oauth`, the hosted Nadia server. You sign in with your Nadia account in the browser (OAuth); no key to copy. |
 
 The skills schedule or send nothing before your yes on the plan. The plugin has no script, no hook
