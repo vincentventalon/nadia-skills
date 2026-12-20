@@ -69,8 +69,7 @@ cline mcp add nadia https://app.usenadia.com/api/mcp-oauth --transport http
 
 Dans l'extension : icône **MCP Servers**, onglet **Remote Servers**, nom `nadia`, l'adresse
 ci-dessus, transport **Streamable HTTP**. Cline ouvre la page de connexion à ton compte Nadia ; avec
-la CLI, `cline mcp` puis **Authorize OAuth** la relance. Aucune clé à copier. Le pas à pas pour un
-agent est dans [`llms-install.md`](llms-install.md).
+la CLI, `cline mcp` puis **Authorize OAuth** la relance. Aucune clé à copier.
 
 ## Brancher le serveur dans un autre client MCP (LobeHub…)
 
