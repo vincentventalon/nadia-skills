@@ -78,17 +78,26 @@ lancent aucune commande et n'écrivent aucun fichier sur ta machine.
 
 Le plugin déclare le serveur MCP de Nadia (`https://app.usenadia.com/api/mcp-oauth`). Ses outils
 agissent sur tes vrais comptes, avec les droits de ton compte Nadia. Les deux skills n'en utilisent
-qu'une partie, mais une fois le plugin installé Claude les a tous. Les voici, en clair.
+qu'une partie, mais une fois le plugin installé Claude Code les a tous ; les apps Claude (claude.ai,
+Desktop, mobile) en ont une partie, nommée dans
+[la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
+Les voici tous, en clair.
 
 **Lire** (ne change rien) : tes workspaces, tes comptes connectés et leurs règles, tes posts et ton
 calendrier, tes créneaux, ta médiathèque, tes idées, tes statistiques, tes commentaires, tes DM,
-tes avis Google, tes notifications, ton offre et ta facturation (`workspaceList`, `integrationList`,
-`integrationSchema`, `integrationTriggerTool`, `postsListTool`, `postEvergreenListTool`,
-`findSlotTool`, `scheduleSlotsGetTool`, `mediaList`, `contentListTool`, `videoPerformance`,
-`channelAnalyticsTool`, `analyticsHistoryTool`, `viewsPerDayTool`, `inboxItemsTool`,
-`inboxListTool`, `inboxReadTool`, `inboxPollTool`, `commentsListTool`, `automationList`,
-`automationRunsTool`, `webhooksListTool`, `notificationsListTool`, `subscriptionTool`,
-`hooksFormsTool`, `hooksSearchTool`).
+tes avis Google, tes notifications, ton offre et ta facturation, le code pub et les sous-titres
+d'un post, ton Wrapped de l'année, tes étiquettes et tes signatures, la page Publications, les
+auto-actions de tes comptes, les réponses par défaut et l'aperçu du mail de tes automatisations,
+la liste de tes clés d'API, jamais leur valeur (`workspaceList`, `integrationList`,
+`integrationSchema`, `integrationTriggerTool`, `integrationPlugListTool`, `postsListTool`,
+`postEvergreenListTool`, `postAdCodeGetTool`, `postLabelListTool`, `signatureListTool`,
+`publicationsListTool`, `findSlotTool`, `scheduleSlotsGetTool`, `mediaList`,
+`mediaSubtitleListTool`, `contentListTool`, `videoPerformance`, `channelAnalyticsTool`,
+`analyticsHistoryTool`, `viewsPerDayTool`, `wrappedTool`, `inboxItemsTool`, `inboxListTool`,
+`inboxReadTool`, `inboxPollTool`, `commentsListTool`, `automationList`, `automationRunsTool`,
+`automationDefaultRepliesTool`, `automationEmailPreviewTool`, `webhooksListTool`,
+`notificationsListTool`, `subscriptionTool`, `apiKeysListTool`, `hooksFormsTool`,
+`hooksSearchTool`).
 
 **Publier et envoyer** (visible par d'autres que toi) :
 
@@ -103,6 +112,10 @@ tes avis Google, tes notifications, ton offre et ta facturation (`workspaceList`
 - poser, modifier, activer, mettre en pause ou relancer une automatisation « commente un mot →
   DM » : une fois posée, elle répond et envoie des DM toute seule à ceux qui commentent le mot
   (`automationPoseTool`, `automationTemplateTool`, `automationStatusTool`, `automationCatchUpTool`) ;
+- envoyer un mail d'essai d'une automatisation à l'adresse que tu donnes, toujours après ton
+  « oui » (`automationEmailTestTool`) ;
+- régler ou activer une auto-action d'un compte : une fois active, elle répond ou republie toute
+  seule sous tes posts qui passent un nombre de likes (`integrationPlugSetTool`) ;
 - enregistrer, modifier, tester ou renvoyer un webhook : Nadia envoie alors tes événements à
   l'adresse que tu donnes (`webhookSetTool`, `webhookSendTool`) ;
 - créer ou retirer sur Instagram le code de partenariat publicitaire d'un post (`postAdCodeCreateTool`, `postAdCodeDeleteTool`).
@@ -114,29 +127,40 @@ tes avis Google, tes notifications, ton offre et ta facturation (`workspaceList`
 - un commentaire sur le réseau (`commentDeleteTool`), ta réponse à un avis Google (`reviewReplyDeleteTool`) ;
 - une carte d'idée (`contentDeleteTool`), un modèle d'automatisation ou sa pose sur un post
   (`automationDeleteTool`), un webhook (`webhookDeleteTool`) ;
+- un fichier de ta médiathèque (`mediaDeleteTool`), une étiquette des posts
+  (`postLabelDeleteTool`), une signature (`signatureDeleteTool`), les posts disparus de leur réseau
+  de la page Publications (`publicationGoneDeleteTool`) ;
+- un compte connecté : il est déconnecté de Nadia avec ses posts, ses automatisations, sa boîte de
+  réception et ses statistiques ; le compte lui-même n'est pas touché sur le réseau et se reconnecte
+  (`integrationDeleteTool`) ;
 - un workspace : ses comptes et leurs posts passent dans un autre workspace, rien n'est déconnecté
   (`workspaceDeleteTool`).
 
 **Écrire dans Nadia seulement** (rien ne sort sur un réseau) : envoyer un fichier dans ta
-médiathèque depuis une adresse ou ton ordinateur, le taguer, lui poser des sous-titres
-(`uploadFromUrlTool`, `createUploadUrl`, `confirmUpload`, `mediaTagTool`, `mediaSubtitleSetTool`, `mediaSubtitleDeleteTool`),
-créer ou modifier une carte d'idée (`contentCreateTool`, `contentFromLinkTool`, `contentUpdateTool`,
-`contentTagTool`), changer tes créneaux (`scheduleSlotsSetTool`), marquer une ligne de la boîte de
-réception comme traitée (`inboxStateTool`), créer ou modifier un workspace (`workspaceCreateTool`,
-`workspaceUpdateTool`).
+médiathèque depuis une adresse ou ton ordinateur, le taguer, lui poser des sous-titres, changer son
+texte alternatif et sa couverture (`uploadFromUrlTool`, `createUploadUrl`, `confirmUpload`,
+`mediaTagTool`, `mediaSubtitleSetTool`, `mediaSubtitleDeleteTool`, `mediaUpdateTool`), créer ou
+modifier une carte d'idée (`contentCreateTool`, `contentFromLinkTool`, `contentUpdateTool`,
+`contentTagTool`), une étiquette des posts ou une signature (`postLabelSetTool`,
+`signatureSetTool`), mettre un compte en pause ou le reprendre (`integrationStatusTool`), changer
+tes créneaux (`scheduleSlotsSetTool`), marquer une ligne de la boîte de réception comme traitée
+(`inboxStateTool`), créer ou modifier un workspace (`workspaceCreateTool`, `workspaceUpdateTool`).
 
 **Payer** : aucun outil ne paie, n'achète ni ne change ton offre ; `subscriptionTool` lit
 seulement. Une seule dépense possible : sur X, un post avec un lien au-delà des dix inclus par mois
 consomme tes crédits X déjà achetés (0,20 $ le post), et il est refusé si le solde ne suffit pas.
 
 **Changer les accès** : aucun outil n'invite ni ne retire un membre, ne change un rôle, ne crée de
-clé d'API, ne déconnecte un compte. `integrationConnectLinkTool` fabrique un lien valable une heure
+clé d'API ; déconnecter un compte (`integrationDeleteTool`, plus haut) demande toujours ton « oui ».
+`integrationConnectLinkTool` fabrique un lien valable une heure
 qui t'amène sur la page d'autorisation du réseau : il ne connecte rien tant que tu n'as pas
 autorisé toi-même.
 
 **Ce qui attend ton « oui »** : par défaut, toute suppression se fait en deux appels, le premier ne
-fait rien et rend un aperçu de ce qui serait supprimé, le second agit après ton accord. Les autres
-écritures se font quand tu les demandes. Tu règles ça action par action dans Nadia → Settings → AI
+fait rien et rend un aperçu de ce qui serait supprimé, le second agit après ton accord ; déconnecter
+un compte, supprimer un fichier, une étiquette, une signature ou les posts disparus, et le mail
+d'essai attendent ton « oui » quel que soit le réglage. Les autres écritures se font quand tu les
+demandes. Tu règles ça action par action dans Nadia → Settings → AI
 agents → Agent permissions
 ([la doc](https://usenadia.com/docs/general/settings/agent-autonomy?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills)).
 Le détail de chaque outil : [la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
