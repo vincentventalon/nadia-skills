@@ -25,51 +25,20 @@ Dans Claude Code :
 
 Pour les mises à jour : `/plugin marketplace update nadia`.
 
-## Installer dans Gemini CLI
+## Dans les autres outils
 
-```sh
-gemini extensions install https://github.com/vincentventalon/nadia-skills
-```
+Le dépôt porte aussi la fiche du même plugin pour d'autres outils. Chacun apporte les deux skills et
+le serveur MCP de Nadia, et te demande de te connecter à ton compte Nadia dans le navigateur la
+première fois qu'il s'en sert. Aucune clé à copier.
 
-L'extension apporte les deux skills et le serveur MCP de Nadia (`gemini-extension.json`, rien
-d'autre : ni fichier de contexte, ni commande, ni hook). À la première connexion, Gemini CLI ouvre
-ton navigateur pour que tu te connectes à ton compte Nadia ; `/mcp auth nadia` relance la
-connexion. Pour les mises à jour : `gemini extensions update nadia`.
+| Outil | Fiche dans ce dépôt | Comment l'ajouter |
+|---|---|---|
+| Gemini CLI | `gemini-extension.json` | l'extension s'installe depuis l'adresse de ce dépôt (galerie d'extensions de Gemini CLI) |
+| Cursor | `.cursor-plugin/plugin.json` | depuis le marketplace de Cursor, ou comme plugin local |
+| Antigravity | `.antigravity-plugin/plugin.json`, `mcp_config.json` | depuis **Plugins**, avec l'adresse de ce dépôt |
+| Cline | aucune (pas de plugin) | **MCP Servers** → **Remote Servers**, nom `nadia`, l'adresse du serveur ci-dessous, transport **Streamable HTTP** |
 
-## Installer dans Cursor
-
-Clone le dépôt dans le dossier des plugins locaux de Cursor (un lien symbolique vers un autre
-dossier n'est pas lu), puis recharge la fenêtre (**Developer: Reload Window**) :
-
-```sh
-git clone https://github.com/vincentventalon/nadia-skills ~/.cursor/plugins/local/nadia
-```
-
-Dans **Customize**, le plugin `nadia` (`.cursor-plugin/plugin.json`) montre les deux skills et le
-serveur MCP de Nadia ; Cursor te demande de te connecter à ton compte Nadia la première fois qu'il
-s'en sert. Pour les mises à jour : `git -C ~/.cursor/plugins/local/nadia pull`.
-
-## Installer dans Antigravity
-
-```sh
-agy plugin install https://github.com/vincentventalon/nadia-skills
-```
-
-Le plugin `nadia` (`.antigravity-plugin/plugin.json`, le serveur dans `mcp_config.json`) apporte
-les deux skills et le serveur MCP de Nadia ; Antigravity te demande de te connecter à ton compte
-Nadia la première fois qu'il s'en sert. Dans l'app, tu le retrouves sous **Plugins > Installed**.
-
-## Brancher le serveur dans Cline
-
-Cline n'a pas de plugin : tu branches seulement le serveur MCP de Nadia, sans les deux skills.
-
-```sh
-cline mcp add nadia https://app.usenadia.com/api/mcp-oauth --transport http
-```
-
-Dans l'extension : icône **MCP Servers**, onglet **Remote Servers**, nom `nadia`, l'adresse
-ci-dessus, transport **Streamable HTTP**. Cline ouvre la page de connexion à ton compte Nadia ; avec
-la CLI, `cline mcp` puis **Authorize OAuth** la relance. Aucune clé à copier.
+Le pas à pas de chaque outil est dans [la doc de Nadia](https://usenadia.com/docs/mcp/setup?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
 
 ## Brancher le serveur dans un autre client MCP (LobeHub…)
 
