@@ -9,8 +9,8 @@ Dans Claude Code, elles s'appellent `/nadia:schedule-post` et `/nadia:comment-to
 
 | Skill | Ce qu'elle fait |
 |---|---|
-| `schedule-post` | programme un post sur tes comptes habituels. La première fois, elle te montre tes workspaces et leurs comptes et tu choisis où tu postes d'habitude : c'est ton profil, elle ne redemande plus. Elle lit les règles de chaque réseau, trouve le prochain créneau libre, écrit le texte de chaque plateforme. Sur Instagram, elle te liste tes automatisations « commente un mot → DM » (la même qu'un post récent, un de tes templates, ou aucune) et te demande laquelle poser. Après ton « oui », le post et son automatisation partent d'un coup. |
-| `comment-to-dm` | pose l'automatisation « commente un mot → reçois le lien en DM » sur un post Instagram déjà en ligne, vérifie qu'elle a pris, et te dit qui a reçu le DM. |
+| `schedule-post` | programme un post sur tes comptes. Elle relit dans Nadia tes workspaces et leurs comptes, et te propose d'office les comptes de ton dernier post : tu n'as presque jamais à choisir. Elle suit le fuseau horaire et le ton de ton workspace, lit les règles de chaque réseau, trouve le prochain créneau libre, écrit le texte de chaque plateforme. Sur Instagram, elle te liste tes automatisations « commente un mot → DM » (la même qu'un post récent, un de tes templates, ou aucune) et te demande laquelle poser. Après ton « oui », le post et son automatisation partent d'un coup. |
+| `comment-to-dm` | pose l'automatisation « commente un mot → reçois le lien en DM » sur un post Instagram programmé ou déjà en ligne, vérifie qu'elle a pris, et te dit qui a reçu le DM. |
 
 Rien ne part sans ton « oui » sur le plan.
 
@@ -93,26 +93,17 @@ La connexion à ton compte Nadia se fait dans le navigateur au premier appel.
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
-avec tes réseaux connectés. Ensuite, une des deux portes :
+avec tes réseaux connectés.
 
-- **La CLI** (recommandée) :
+Les skills passent seulement par le serveur MCP de Nadia, que le plugin déclare lui-même
+(`https://app.usenadia.com/api/mcp-oauth`, connexion OAuth avec ton compte Nadia, aucune clé à
+copier) : installé depuis l'annuaire de Claude, il n'y a rien d'autre à brancher. Dans Claude Code,
+`/mcp` lance la connexion ; dans les apps Claude, c'est dans Réglages → Connecteurs.
+[Le brancher](https://usenadia.com/docs/mcp/setup?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
 
-  ```sh
-  npm install -g @usenadia/cli
-  nadia auth login
-  ```
-
-  Ta clé se prend dans Nadia → Settings → Developers
-  ([la doc](https://usenadia.com/docs/general/settings/developers?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills)).
-  `nadia auth login` la range dans `~/.config/nadia/credentials.json`, lisible par toi seul. Elle
-  ne passe jamais par Claude, ni dans un fichier de ton projet.
-  [Doc de la CLI](https://usenadia.com/docs/cli/introduction?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
-- **Le serveur MCP de Nadia**, si tu l'as déjà branché dans Claude : les skills s'en servent
-  directement. [Le brancher](https://usenadia.com/docs/mcp/setup?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
-  Le plugin déclare lui-même ce serveur (`https://app.usenadia.com/api/mcp-oauth`, connexion
-  OAuth avec ton compte Nadia) : installé depuis l'annuaire de Claude, il n'y a rien d'autre à
-  brancher. C'est la seule adresse que le plugin contacte, et il ne contient ni script ni hook.
-  [Politique de confidentialité](https://usenadia.com/privacy) · [Privacy policy](https://usenadia.com/en/privacy).
+C'est la seule adresse que le plugin contacte. Il ne contient ni script ni hook, et ses skills ne
+lancent aucune commande et n'écrivent aucun fichier sur ta machine.
+[Politique de confidentialité](https://usenadia.com/privacy) · [Privacy policy](https://usenadia.com/en/privacy).
 
 ## Ce que le serveur de Nadia peut faire
 
@@ -181,15 +172,18 @@ agents → Agent permissions
 ([la doc](https://usenadia.com/docs/general/settings/agent-autonomy?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills)).
 Le détail de chaque outil : [la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
 
-## Ton profil de publication
+## Où tu postes
 
-La première fois que tu programmes un post, `schedule-post` te demande où tu postes
-d'habitude (un workspace entier, ou seulement certains de ses comptes), ton fuseau horaire, et si
-tes posts partent programmés ou en brouillon. C'est rangé dans `~/.config/nadia/profiles.json`, ou
-dans `.nadia/profiles.json` d'un projet qui poste sur ses propres comptes. Ce fichier ne contient que
-des noms et des identifiants, aucune clé. Tu as plusieurs marques ? Un profil par workspace, et tu
-dis « sur le compte du client » quand ce n'est pas celui par défaut. Pour le changer : « change mes comptes
-par défaut ».
+Rien n'est rangé sur ta machine : tout est relu dans Nadia à chaque post. `schedule-post` prend ton
+workspace (un seul : c'est lui ; plusieurs : celui que tu nommes, « sur le compte du client », ou
+elle te demande), et te propose les comptes de ton dernier post dans ce workspace. Tu dis
+« seulement LinkedIn » ou « ajoute TikTok » quand c'est autre chose. L'heure que tu donnes se lit
+dans le fuseau horaire de ton workspace ; s'il n'en a pas, elle te le demande et le règle dans Nadia
+après ton « oui ». Un post part programmé, sauf si tu dis « en brouillon ».
+
+Ta vidéo ou tes images : celles de ta médiathèque Nadia (envoyées depuis l'app ou ton téléphone),
+ou une adresse HTTPS publique que Nadia télécharge elle-même. Un fichier qui n'est que sur ton
+ordinateur passe d'abord par ta médiathèque Nadia.
 
 ## Pour aller plus loin
 
