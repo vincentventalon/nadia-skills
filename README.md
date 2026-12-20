@@ -99,27 +99,27 @@ tes avis Google, tes notifications, ton offre et ta facturation (`workspaceList`
 - envoyer un DM sur Instagram ou Messenger, dans une conversation qui existe déjà : il est lu tout
   de suite et ne se reprend pas (`inboxSendTool`) ;
 - commenter une publication, répondre en public à un commentaire, le masquer ou le réafficher
-  (`commentActTool`) ; répondre à un avis Google (`reviewReplyTool`) ;
+  (`commentSendTool`, `commentModerateTool`) ; répondre à un avis Google (`reviewReplySendTool`) ;
 - poser, modifier, activer, mettre en pause ou relancer une automatisation « commente un mot →
   DM » : une fois posée, elle répond et envoie des DM toute seule à ceux qui commentent le mot
-  (`automationManageTool`) ;
+  (`automationPoseTool`, `automationTemplateTool`, `automationStatusTool`, `automationCatchUpTool`) ;
 - enregistrer, modifier, tester ou renvoyer un webhook : Nadia envoie alors tes événements à
-  l'adresse que tu donnes (`webhookManageTool`) ;
-- créer ou retirer sur Instagram le code de partenariat publicitaire d'un post (`postAdCodeTool`).
+  l'adresse que tu donnes (`webhookSetTool`, `webhookSendTool`) ;
+- créer ou retirer sur Instagram le code de partenariat publicitaire d'un post (`postAdCodeCreateTool`, `postAdCodeDeleteTool`).
 
 **Supprimer** :
 
 - un post : programmé, il est annulé ; déjà publié, il est retiré de Nadia et reste en ligne, sauf
   si tu demandes aussi sa suppression sur le réseau, qui est définitive (`postDeleteTool`) ;
-- un commentaire sur le réseau (`commentActTool`), ta réponse à un avis Google (`reviewReplyTool`) ;
+- un commentaire sur le réseau (`commentDeleteTool`), ta réponse à un avis Google (`reviewReplyDeleteTool`) ;
 - une carte d'idée (`contentDeleteTool`), un modèle d'automatisation ou sa pose sur un post
-  (`automationManageTool`), un webhook (`webhookManageTool`) ;
+  (`automationDeleteTool`), un webhook (`webhookDeleteTool`) ;
 - un workspace : ses comptes et leurs posts passent dans un autre workspace, rien n'est déconnecté
   (`workspaceDeleteTool`).
 
 **Écrire dans Nadia seulement** (rien ne sort sur un réseau) : envoyer un fichier dans ta
 médiathèque depuis une adresse ou ton ordinateur, le taguer, lui poser des sous-titres
-(`uploadFromUrlTool`, `createUploadUrl`, `confirmUpload`, `mediaTagTool`, `mediaSubtitleTool`),
+(`uploadFromUrlTool`, `createUploadUrl`, `confirmUpload`, `mediaTagTool`, `mediaSubtitleSetTool`, `mediaSubtitleDeleteTool`),
 créer ou modifier une carte d'idée (`contentCreateTool`, `contentFromLinkTool`, `contentUpdateTool`,
 `contentTagTool`), changer tes créneaux (`scheduleSlotsSetTool`), marquer une ligne de la boîte de
 réception comme traitée (`inboxStateTool`), créer ou modifier un workspace (`workspaceCreateTool`,
