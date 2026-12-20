@@ -1,0 +1,28 @@
+{
+  "name": "nadia",
+  "displayName": "Nadia",
+  "version": "0.4.3",
+  "description": "Schedule posts on Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Threads, Pinterest, Bluesky, Mastodon, Google Business Profile, Discord and Telegram with UseNadia (usenadia.com), and set up comment-to-DM automations, from Cursor. Two skills: schedule-post schedules a post on your usual accounts, comment-to-dm puts the automation on an Instagram post already live; nothing is sent without your yes on the plan. The plugin connects the Nadia MCP server (https://app.usenadia.com/api/mcp-oauth, sign-in with your Nadia account in the browser, no key), whose tools act on your real social accounts: they publish, schedule, edit and delete posts (on the platform too when you ask), send DMs on Instagram and Messenger, post, reply to, hide and delete comments, reply to Google reviews, set comment-to-DM automations that then send DMs on their own, register and delete outgoing webhooks, upload media, and create or delete workspaces. No tool pays or changes your plan (a post with a link on X can spend X credits you already bought), and none invites or removes a member or changes a role. Deletions wait for your yes by default. The full list is in the README.",
+  "author": {
+    "name": "Vincent Ventalon"
+  },
+  "homepage": "https://usenadia.com",
+  "repository": "https://github.com/vincentventalon/nadia-skills",
+  "license": "MIT",
+  "keywords": [
+    "nadia",
+    "usenadia",
+    "social-media",
+    "scheduling",
+    "instagram",
+    "tiktok",
+    "automation",
+    "dm"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "nadia": {
+      "url": "https://app.usenadia.com/api/mcp-oauth"
+    }
+  }
+}

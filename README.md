@@ -36,6 +36,19 @@ d'autre : ni fichier de contexte, ni commande, ni hook). À la première connexi
 ton navigateur pour que tu te connectes à ton compte Nadia ; `/mcp auth nadia` relance la
 connexion. Pour les mises à jour : `gemini extensions update nadia`.
 
+## Installer dans Cursor
+
+Clone le dépôt dans le dossier des plugins locaux de Cursor (un lien symbolique vers un autre
+dossier n'est pas lu), puis recharge la fenêtre (**Developer: Reload Window**) :
+
+```sh
+git clone https://github.com/vincentventalon/nadia-skills ~/.cursor/plugins/local/nadia
+```
+
+Dans **Customize**, le plugin `nadia` (`.cursor-plugin/plugin.json`) montre les deux skills et le
+serveur MCP de Nadia ; Cursor te demande de te connecter à ton compte Nadia la première fois qu'il
+s'en sert. Pour les mises à jour : `git -C ~/.cursor/plugins/local/nadia pull`.
+
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
