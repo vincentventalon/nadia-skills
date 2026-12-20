@@ -59,6 +59,19 @@ Le plugin `nadia` (`.antigravity-plugin/plugin.json`, le serveur dans `mcp_confi
 les deux skills et le serveur MCP de Nadia ; Antigravity te demande de te connecter à ton compte
 Nadia la première fois qu'il s'en sert. Dans l'app, tu le retrouves sous **Plugins > Installed**.
 
+## Brancher le serveur dans Cline
+
+Cline n'a pas de plugin : tu branches seulement le serveur MCP de Nadia, sans les deux skills.
+
+```sh
+cline mcp add nadia https://app.usenadia.com/api/mcp-oauth --transport http
+```
+
+Dans l'extension : icône **MCP Servers**, onglet **Remote Servers**, nom `nadia`, l'adresse
+ci-dessus, transport **Streamable HTTP**. Cline ouvre la page de connexion à ton compte Nadia ; avec
+la CLI, `cline mcp` puis **Authorize OAuth** la relance. Aucune clé à copier. Le pas à pas pour un
+agent est dans [`llms-install.md`](llms-install.md).
+
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
