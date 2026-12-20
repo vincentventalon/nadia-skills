@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "nadia": {
+      "serverUrl": "https://app.usenadia.com/api/mcp-oauth"
+    }
+  }
+}

@@ -49,6 +49,16 @@ Dans **Customize**, le plugin `nadia` (`.cursor-plugin/plugin.json`) montre les 
 serveur MCP de Nadia ; Cursor te demande de te connecter à ton compte Nadia la première fois qu'il
 s'en sert. Pour les mises à jour : `git -C ~/.cursor/plugins/local/nadia pull`.
 
+## Installer dans Antigravity
+
+```sh
+agy plugin install https://github.com/vincentventalon/nadia-skills
+```
+
+Le plugin `nadia` (`.antigravity-plugin/plugin.json`, le serveur dans `mcp_config.json`) apporte
+les deux skills et le serveur MCP de Nadia ; Antigravity te demande de te connecter à ton compte
+Nadia la première fois qu'il s'en sert. Dans l'app, tu le retrouves sous **Plugins > Installed**.
+
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
