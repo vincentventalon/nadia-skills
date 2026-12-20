@@ -9,16 +9,15 @@ who comment a word under your Instagram post. This plugin lets your agent do it 
 
 | Component | What it does |
 |---|---|
-| `schedule-post` skill | Schedules a post on your accounts. It reads your workspaces and their accounts from Nadia each time and offers the accounts of your latest post first, so you rarely pick. It reads each network's rules, finds the next free slot and writes the text for each platform. On Instagram, it asks which "comment a word, get the link in DM" automation to put on the post. |
-| `comment-to-dm` skill | Puts the "comment a word, get the link in DM" automation on an Instagram post scheduled or already live, checks that it took, and tells you who received the DM. |
+| `nadia` skill | One skill for everything, with one chapter per job. It schedules a post on your accounts: it reads your workspaces and their accounts from Nadia each time, offers the accounts of your latest post first, reads each network's rules, finds the next free slot and writes the text for each platform. On Instagram, it puts the "comment a word, get the link in DM" automation on a post scheduled or already live, and tells you who received the DM. It reads what waits in your inbox and answers your comments, DMs and Google reviews. It reads your calendar, moves or deletes a post, and tells you how each video is doing. |
 | `nadia` MCP server | `https://app.usenadia.com/api/mcp-oauth`, the hosted Nadia server. You sign in with your Nadia account in the browser (OAuth); no key to copy. |
 
-The skills schedule or send nothing before your yes on the plan. The plugin has no script, no hook
+The skill schedules or sends nothing before your yes on the plan. The plugin has no script, no hook
 and no rule; the Nadia server is the only address it contacts.
 
 ## What the Nadia server's tools can do
 
-The tools act on your real accounts, with the rights of your Nadia account. The two skills use only
+The tools act on your real accounts, with the rights of your Nadia account. The skill uses only
 some of them, but once the plugin is installed your agent has them all.
 
 - **Read** (changes nothing): your workspaces, connected accounts and their rules, posts and

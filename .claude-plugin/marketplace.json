@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "nadia",
-  "description": "Les skills Claude Code de Nadia (usenadia.com) : programmer tes posts, poser une automatisation « commente un mot → reçois le lien en DM ». Dans Claude Code : /nadia:schedule-post, /nadia:comment-to-dm.",
+  "description": "La skill Claude Code de Nadia (usenadia.com) : programmer tes posts, poser une automatisation « commente un mot → reçois le lien en DM », répondre à tes commentaires et à tes DM, lire ton calendrier et tes chiffres. Dans Claude Code : /nadia:nadia.",
   "owner": {
     "name": "Vincent Ventalon"
   },
   "plugins": [
     {
       "name": "nadia",
-      "description": "Piloter Nadia depuis Claude Code, une skill par tâche : schedule-post (programmer un post sur tes comptes, ceux de ton dernier post proposés d'office, avec l'automatisation commentaire → DM d'un coup), comment-to-dm (la poser sur un post Instagram programmé ou déjà en ligne). Les skills passent seulement par le serveur MCP de Nadia : aucune commande, aucun fichier écrit sur ta machine.",
-      "version": "0.4.4",
+      "description": "Piloter Nadia depuis Claude Code avec une seule skill, nadia : programmer un post sur tes comptes (ceux de ton dernier post proposés d'office, avec l'automatisation commentaire → DM d'un coup), poser cette automatisation sur un post Instagram programmé ou déjà en ligne, lire et répondre à tes commentaires, tes DM et tes avis Google, lire ton calendrier et les chiffres de chaque vidéo. La skill passe seulement par le serveur MCP de Nadia : aucune commande, aucun fichier écrit sur ta machine.",
+      "version": "0.5.0",
       "author": {
         "name": "Vincent Ventalon"
       },

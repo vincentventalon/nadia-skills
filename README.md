@@ -5,12 +5,17 @@ l'outil qui programme tes posts sur Instagram, TikTok, LinkedIn, X, Threads, Fac
 et qui répond à ta place à ceux qui commentent un mot. Tu dis à Claude ce que tu veux publier, il
 passe par Nadia pour le faire.
 
-Dans Claude Code, elles s'appellent `/nadia:schedule-post` et `/nadia:comment-to-dm` : tape `/nadia` et tu les as toutes.
+Une seule skill, `nadia`, qui sait tout faire. Dans Claude Code : `/nadia:nadia`, ou dis simplement
+ce que tu veux (« programme ce post demain à 9 h », « qui a commenté ? »). Elle lit le chapitre qui
+correspond à ta demande, pas plus.
 
-| Skill | Ce qu'elle fait |
+| Chapitre | Ce qu'il fait |
 |---|---|
-| `schedule-post` | programme un post sur tes comptes. Elle relit dans Nadia tes workspaces et leurs comptes, et te propose d'office les comptes de ton dernier post : tu n'as presque jamais à choisir. Elle suit le fuseau horaire et le ton de ton workspace, lit les règles de chaque réseau, trouve le prochain créneau libre, écrit le texte de chaque plateforme. Sur Instagram, elle te liste tes automatisations « commente un mot → DM » (la même qu'un post récent, un de tes templates, ou aucune) et te demande laquelle poser. Après ton « oui », le post et son automatisation partent d'un coup. |
-| `comment-to-dm` | pose l'automatisation « commente un mot → reçois le lien en DM » sur un post Instagram programmé ou déjà en ligne, vérifie qu'elle a pris, et te dit qui a reçu le DM. |
+| Programmer un post | programme un post sur tes comptes. Il relit dans Nadia tes workspaces et leurs comptes, et te propose d'office les comptes de ton dernier post : tu n'as presque jamais à choisir. Il suit le fuseau horaire et le ton de ton workspace, lit les règles de chaque réseau, trouve le prochain créneau libre, écrit le texte de chaque plateforme. Sur Instagram, il te liste tes automatisations « commente un mot → DM » et te demande laquelle poser. Après ton « oui », le post et son automatisation partent d'un coup. |
+| Commente un mot → DM | pose l'automatisation « commente un mot → reçois le lien en DM » sur un post Instagram programmé ou déjà en ligne, vérifie qu'elle a pris, et te dit qui a reçu le DM. |
+| Commentaires, DM et avis | te montre ce qui attend une réponse, rédige les réponses dans le ton de ton workspace, et les envoie une fois que tu as dit oui à chaque texte. |
+| Le calendrier | te dit ce qui est programmé, déplace un post, le remet en brouillon, le supprime si tu le demandes. |
+| Les chiffres | te dit comment marche une vidéo ou un compte, les vues par jour, le bilan de l'année. Lecture seule. |
 
 Rien ne part sans ton « oui » sur le plan.
 
@@ -27,7 +32,7 @@ Pour les mises à jour : `/plugin marketplace update nadia`.
 
 ## Dans les autres outils
 
-Le dépôt porte aussi la fiche du même plugin pour d'autres outils. Chacun apporte les deux skills et
+Le dépôt porte aussi la fiche du même plugin pour d'autres outils. Chacun apporte la skill et
 le serveur MCP de Nadia, et te demande de te connecter à ton compte Nadia dans le navigateur la
 première fois qu'il s'en sert. Aucune clé à copier.
 
@@ -64,20 +69,20 @@ La connexion à ton compte Nadia se fait dans le navigateur au premier appel.
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
 avec tes réseaux connectés.
 
-Les skills passent seulement par le serveur MCP de Nadia, que le plugin déclare lui-même
+La skill passe seulement par le serveur MCP de Nadia, que le plugin déclare lui-même
 (`https://app.usenadia.com/api/mcp-oauth`, connexion OAuth avec ton compte Nadia, aucune clé à
 copier) : installé depuis l'annuaire de Claude, il n'y a rien d'autre à brancher. Dans Claude Code,
 `/mcp` lance la connexion ; dans les apps Claude, c'est dans Réglages → Connecteurs.
 [Le brancher](https://usenadia.com/docs/mcp/setup?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
 
-C'est la seule adresse que le plugin contacte. Il ne contient ni script ni hook, et ses skills ne
-lancent aucune commande et n'écrivent aucun fichier sur ta machine.
+C'est la seule adresse que le plugin contacte. Il ne contient ni script ni hook, et sa skill ne
+lance aucune commande et n'écrit aucun fichier sur ta machine.
 [Politique de confidentialité](https://usenadia.com/privacy) · [Privacy policy](https://usenadia.com/en/privacy).
 
 ## Ce que le serveur de Nadia peut faire
 
 Le plugin déclare le serveur MCP de Nadia (`https://app.usenadia.com/api/mcp-oauth`). Ses outils
-agissent sur tes vrais comptes, avec les droits de ton compte Nadia. Les deux skills n'en utilisent
+agissent sur tes vrais comptes, avec les droits de ton compte Nadia. La skill n'en utilise
 qu'une partie, mais une fois le plugin installé Claude Code les a tous ; les apps Claude (claude.ai,
 Desktop, mobile) en ont une partie, nommée dans
 [la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).
@@ -167,7 +172,7 @@ Le détail de chaque outil : [la référence](https://usenadia.com/docs/mcp/tool
 
 ## Où tu postes
 
-Rien n'est rangé sur ta machine : tout est relu dans Nadia à chaque post. `schedule-post` prend ton
+Rien n'est rangé sur ta machine : tout est relu dans Nadia à chaque post. La skill prend ton
 workspace (un seul : c'est lui ; plusieurs : celui que tu nommes, « sur le compte du client », ou
 elle te demande), et te propose les comptes de ton dernier post dans ce workspace. Tu dis
 « seulement LinkedIn » ou « ajoute TikTok » quand c'est autre chose. L'heure que tu donnes se lit
