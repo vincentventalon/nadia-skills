@@ -25,6 +25,17 @@ Dans Claude Code :
 
 Pour les mises à jour : `/plugin marketplace update nadia`.
 
+## Installer dans Gemini CLI
+
+```sh
+gemini extensions install https://github.com/vincentventalon/nadia-skills
+```
+
+L'extension apporte les deux skills et le serveur MCP de Nadia (`gemini-extension.json`, rien
+d'autre : ni fichier de contexte, ni commande, ni hook). À la première connexion, Gemini CLI ouvre
+ton navigateur pour que tu te connectes à ton compte Nadia ; `/mcp auth nadia` relance la
+connexion. Pour les mises à jour : `gemini extensions update nadia`.
+
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
