@@ -72,6 +72,25 @@ ci-dessus, transport **Streamable HTTP**. Cline ouvre la page de connexion à to
 la CLI, `cline mcp` puis **Authorize OAuth** la relance. Aucune clé à copier. Le pas à pas pour un
 agent est dans [`llms-install.md`](llms-install.md).
 
+## Brancher le serveur dans un autre client MCP (LobeHub…)
+
+Tout client qui parle MCP en Streamable HTTP avec OAuth branche le serveur de Nadia par son
+adresse, sans clé : dans LobeHub, un serveur MCP personnalisé de type HTTP avec cette adresse.
+Pour un client qui lit un fichier de configuration :
+
+```json
+{
+  "mcpServers": {
+    "nadia": {
+      "type": "http",
+      "url": "https://app.usenadia.com/api/mcp-oauth"
+    }
+  }
+}
+```
+
+La connexion à ton compte Nadia se fait dans le navigateur au premier appel.
+
 ## Brancher Nadia
 
 Il te faut un compte Nadia ([les offres](https://usenadia.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills))
