@@ -93,16 +93,20 @@ calendrier, tes créneaux, ta médiathèque, tes idées, tes statistiques, tes c
 tes avis Google, tes notifications, ton offre et ta facturation, le code pub et les sous-titres
 d'un post, ton Wrapped de l'année, tes étiquettes et tes signatures, la page Publications, les
 auto-actions de tes comptes, les réponses par défaut et l'aperçu du mail de tes automatisations,
-la liste de tes clés d'API, jamais leur valeur (`workspaceList`, `integrationList`,
+ton équipe, les relecteurs de tes clients, l'audience d'un compte, la rétention d'une vidéo, tes
+liens de connexion et tes liens de partage (`workspaceList`, `integrationList`,
 `integrationSchema`, `integrationTriggerTool`, `integrationPlugListTool`, `postsListTool`,
 `postEvergreenListTool`, `postAdCodeGetTool`, `postLabelListTool`, `signatureListTool`,
 `publicationsListTool`, `findSlotTool`, `scheduleSlotsGetTool`, `mediaList`,
 `mediaSubtitleListTool`, `contentListTool`, `videoPerformance`, `channelAnalyticsTool`,
 `analyticsHistoryTool`, `viewsPerDayTool`, `wrappedTool`, `inboxItemsTool`, `inboxListTool`,
-`inboxReadTool`, `inboxPollTool`, `commentsListTool`, `automationList`, `automationRunsTool`,
+`inboxReadTool`, `commentsListTool`, `automationList`, `automationRunsTool`,
 `automationDefaultRepliesTool`, `automationEmailPreviewTool`, `webhooksListTool`,
-`notificationsListTool`, `subscriptionTool`, `apiKeysListTool`, `hooksFormsTool`,
-`hooksSearchTool`).
+`notificationsListTool`, `subscriptionTool`, `hooksFormsTool`, `hooksSearchTool`, `teamListTool`,
+`clientReviewersListTool`, `channelAudienceTool`, `videoRetentionTool`,
+`integrationConnectLinksListTool`, `shareLinksListTool`). `apiKeysListTool` liste tes clés d'API
+limitées à certains workspaces, jamais leur valeur, et seulement avec une connexion par clé d'API de
+l'organisation : pas avec celle de ce plugin.
 
 **Publier et envoyer** (visible par d'autres que toi) :
 
@@ -117,6 +121,11 @@ la liste de tes clés d'API, jamais leur valeur (`workspaceList`, `integrationLi
 - poser, modifier, activer, mettre en pause ou relancer une automatisation « commente un mot →
   DM » : une fois posée, elle répond et envoie des DM toute seule à ceux qui commentent le mot
   (`automationPoseTool`, `automationTemplateTool`, `automationStatusTool`, `automationCatchUpTool`) ;
+- relire tout de suite la boîte de réception d'un compte Instagram ou d'une Page Facebook : les
+  automatisations qui attendaient ces messages repartent et envoient leur DM suivant
+  (`inboxPollTool`) ;
+- créer ou modifier un lien de partage, une page que toute personne qui a l'adresse peut ouvrir et
+  qui montre tes posts ou tes chiffres (`shareLinkSetTool`) ;
 - envoyer un mail d'essai d'une automatisation à l'adresse que tu donnes, toujours après ton
   « oui » (`automationEmailTestTool`) ;
 - régler ou activer une auto-action d'un compte : une fois active, elle répond ou republie toute
@@ -135,6 +144,8 @@ la liste de tes clés d'API, jamais leur valeur (`workspaceList`, `integrationLi
 - un fichier de ta médiathèque (`mediaDeleteTool`), une étiquette des posts
   (`postLabelDeleteTool`), une signature (`signatureDeleteTool`), les posts disparus de leur réseau
   de la page Publications (`publicationGoneDeleteTool`) ;
+- un lien de partage (`shareLinkDeleteTool`) ou un lien de connexion
+  (`integrationConnectLinkDeleteTool`) : il ne marche plus, pour de bon ;
 - un compte connecté : il est déconnecté de Nadia avec ses posts, ses automatisations, sa boîte de
   réception et ses statistiques ; le compte lui-même n'est pas touché sur le réseau et se reconnecte
   (`integrationDeleteTool`) ;
@@ -152,20 +163,27 @@ tes créneaux (`scheduleSlotsSetTool`), marquer une ligne de la boîte de récep
 (`inboxStateTool`), créer ou modifier un workspace (`workspaceCreateTool`, `workspaceUpdateTool`).
 
 **Payer** : aucun outil ne paie, n'achète ni ne change ton offre ; `subscriptionTool` lit
-seulement. Une seule dépense possible : sur X, un post avec un lien au-delà des dix inclus par mois
-consomme tes crédits X déjà achetés (0,20 $ le post), et il est refusé si le solde ne suffit pas.
+seulement. Une seule dépense possible : sur X, un post, une réponse ou un commentaire avec un lien
+au-delà des dix inclus par mois consomme tes crédits X déjà achetés (0,20 $ chacun), et il est
+refusé si le solde ne suffit pas.
 
-**Changer les accès** : aucun outil n'invite ni ne retire un membre, ne change un rôle, ne crée de
-clé d'API ; déconnecter un compte (`integrationDeleteTool`, plus haut) demande toujours ton « oui ».
+**Changer les accès**, toujours après ton « oui » : inviter un membre (un mail peut partir), changer
+son rôle ou ses workspaces, le retirer (`teamInviteTool`, `teamMemberRoleTool`,
+`teamMemberWorkspacesTool`, `teamMemberDeleteTool`) ; ajouter ou retirer un relecteur côté client
+(`clientReviewerAddTool`, `clientReviewerDeleteTool`) ; déconnecter un compte
+(`integrationDeleteTool`, plus haut). Aucun outil ne crée de clé d'API.
 `integrationConnectLinkTool` fabrique un lien valable une heure
 qui t'amène sur la page d'autorisation du réseau : il ne connecte rien tant que tu n'as pas
 autorisé toi-même.
 
-**Ce qui attend ton « oui »** : par défaut, toute suppression se fait en deux appels, le premier ne
-fait rien et rend un aperçu de ce qui serait supprimé, le second agit après ton accord ; déconnecter
-un compte, supprimer un fichier, une étiquette, une signature ou les posts disparus, et le mail
-d'essai attendent ton « oui » quel que soit le réglage. Les autres écritures se font quand tu les
-demandes. Tu règles ça action par action dans Nadia → Settings → AI
+**Ce qui attend ton « oui »** : par défaut, supprimer un post, une carte d'idée, un webhook ou un
+workspace se fait en deux appels, le premier ne fait rien et rend un aperçu de ce qui serait
+supprimé, le second agit après ton accord. Attendent ton « oui » quel que soit le réglage :
+déconnecter un compte, supprimer un fichier, une étiquette, une signature, les posts disparus ou un
+lien de connexion, répondre à un avis Google ou retirer ta réponse, un DM plus de 24 h après le
+dernier message de la personne, le mail d'essai, créer ou modifier un lien de partage, et tout ce
+qui touche l'équipe et les relecteurs. Le reste se fait dès que tu le demandes, y compris supprimer
+un commentaire, une automatisation, des sous-titres, un code de partenariat ou un lien de partage. Tu règles ça action par action dans Nadia → Settings → AI
 agents → Agent permissions
 ([la doc](https://usenadia.com/docs/general/settings/agent-autonomy?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills)).
 Le détail de chaque outil : [la référence](https://usenadia.com/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=nadia-skills).

@@ -29,23 +29,31 @@ some of them, but once the plugin is installed your agent has them all.
   taken back); comment a publication, reply in public to a comment, hide or unhide it; reply to a
   Google review; set, edit, turn on, pause or restart a "comment a word → DM" automation, which then
   replies and sends DMs on its own; register, edit, test or resend a webhook, so Nadia sends your
-  events to the address you give; create or remove an Instagram ad partnership code on a post.
+  events to the address you give; create or remove an Instagram ad partnership code on a post; set
+  or turn on an account's auto-action, which then replies or reposts on its own; send a test of an
+  automation's email; make a share link, a page anyone with its address can open; read an inbox
+  again now, which lets waiting automations send their next DM.
 - **Delete**: a post (a scheduled one is cancelled; a published one leaves Nadia and stays online,
   unless you also ask to delete it on the network, which is final); a comment on the network; your
   reply to a Google review; an idea card; an automation template or its use on a post; a webhook; a
-  workspace (its accounts and their posts move to another workspace, nothing is disconnected).
+  workspace (its accounts and their posts move to another workspace, nothing is disconnected); a
+  media file or its subtitles; a post label; a signature; posts gone from their network; a share
+  link or a connection link.
 - **Write in Nadia only** (nothing goes out on a network): upload a file to your media library from
   an address or your computer, tag it, add subtitles; create or edit an idea card; change your time
   slots; mark an inbox line as handled; create or edit a workspace.
-- **Pay**: no tool pays, buys or changes your plan. The only possible spending: on X, a post with a
-  link beyond the ten included each month uses X credits you already bought, and it is refused if
+- **Pay**: no tool pays, buys or changes your plan. The only possible spending: on X, a post, a
+  reply or a comment with a link beyond the ten included each month uses X credits you already bought, and it is refused if
   the balance is too low.
-- **Change access**: no tool invites or removes a member, changes a role, creates an API key or
-  disconnects an account. One tool makes a link, valid for one hour, to the network's authorization
+- **Change access** (always after your yes): invite a member (an email can go out), change their
+  role or workspaces, remove them; add or remove a client reviewer; disconnect an account, which
+  erases its posts, automations, inbox and statistics from Nadia. No tool creates an API key. One
+  tool makes a link, valid for one hour, to the network's authorization
   page: it connects nothing until you authorize it yourself.
 
-By default, every deletion takes two calls: the first does nothing and shows what would be deleted,
-the second acts after your yes. You set this action by action in Nadia → Settings → AI agents →
+By default, deleting a post, an idea card, a webhook or a workspace takes two calls: the first does
+nothing and shows what would be deleted, the second acts after your yes. Deleting a comment, an
+automation, subtitles, an ad partnership code or a share link acts on the first call. You set this action by action in Nadia → Settings → AI agents →
 Agent permissions. The full list, tool by tool, is in the
 [tool reference](https://usenadia.com/docs/mcp/tools?utm_source=antigravity&utm_medium=plugin&utm_campaign=nadia-skills).
 

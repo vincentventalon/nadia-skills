@@ -8,8 +8,11 @@ of the DMs are written once, in the template, in the Nadia app.
 The tools: `automationList`, `automationPoseTool`, `automationCatchUpTool`,
 `automationDeleteTool` and `automationRunsTool`.
 
-Instagram only: channels whose `platform` is `instagram-standalone`
-(`integrationList`). Which one: the one the user named; only one: that one;
+This chapter covers Instagram: channels whose `platform` is
+`instagram-standalone` or `instagram` (connected through a Facebook Page),
+read with `integrationList`. Nadia also poses automations on a Facebook Page
+(Messenger), and on TikTok Business and Threads, where only the public reply
+goes out. Which one: the one the user named; only one: that one;
 several and none named: ask (numbered, with their workspace).
 
 ## 1. The template
@@ -103,8 +106,9 @@ another account is the real test. Later:
 - comments missed or left before it was posed, only on the user's request
   (each run may send a public reply and DMs to those people):
   `automationCatchUpTool` with the `poseId` and `action: "poll"` (read the
-  comments now), `"catchUp"` (answer those already there; its first call
-  only counts who would get it) or `"replay"` with the `commentIds` named
+  comments now), `"catchUp"` (answer those already there: with the
+  default settings its first call sends at once, so count them first with
+  `commentsListTool` and get the user's yes) or `"replay"` with the `commentIds` named
   (from `commentsListTool`, `kind: "comments"`);
 - pause it: `automationPoseTool`, `action: "updatePose"`, `active: false`;
   take it off: `automationDeleteTool`, `action: "removePose"`, its

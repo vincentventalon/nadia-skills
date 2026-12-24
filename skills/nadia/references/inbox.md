@@ -3,13 +3,15 @@
 What people wrote to the user's accounts, and the answers. **No reply, DM
 or review reply is sent before the user's explicit yes on its exact text
 and recipient.** With the default settings a DM, a public reply and a
-comment deletion act on the first call, with no preview: the yes comes
-before the call. Reading asks nothing.
+comment deletion act on the first call, with no preview (except a DM sent
+more than 24 hours after the person's last message, which always takes two
+calls): the yes comes before the call. Reading asks nothing.
 
 ## 1. What waits
 
 `inboxItemsTool` is the whole inbox in one list, newest first: the comments
-Nadia keeps (Instagram, Facebook Page, Threads, TikTok Business), the
+Nadia keeps (Instagram, Facebook Page, Threads, TikTok Business, Bluesky,
+and YouTube for a channel that granted the permission), the
 private conversations (Instagram, and Messenger on a Facebook Page) and the
 reviews of a Google Business Profile listing.
 
@@ -86,8 +88,9 @@ Nadia's message, do not retry blindly.
   Reversible. Never on YouTube.
 - **Delete a comment** on the platform, for good: `commentDeleteTool`
   with `integrationId` and `commentId`, only on the user's request. On
-  TikTok only the account's own comments. Not on Threads nor YouTube: hide
-  it instead.
+  TikTok only the account's own comments. Not on Threads: hide it
+  instead. Not on YouTube, where Nadia can neither delete nor hide a
+  comment: the user does it on YouTube.
 - **Take a review reply off**: `reviewReplyDeleteTool`, only on the user's
   request, two calls as for the reply.
 

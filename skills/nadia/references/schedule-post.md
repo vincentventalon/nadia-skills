@@ -99,13 +99,13 @@ is set now, not after. Build the list:
   `post_comment` or `story_reply`.
 - `automationList` with the Instagram channel's `integrationId`: what runs
   on its publications (poses), each with its template (`flowName`,
-  `flowId`), `keywords`, `variables` and `counts.runs` (people who got the
-  DM). A pose's `postId` matches a post read in § 1, which gives its date.
+  `flowId`), `keywords`, `variables` and `counts.runs` (people who commented
+  the word). A pose's `postId` matches a post read in § 1, which gives its date.
 
 Show a numbered list, then ask:
 
 1. **Same as a recent post**: up to five, the latest first, one line each:
-   template, words, link, date, how many people got the DM. Reused as is,
+   template, words, link, date, how many people commented the word. Reused as is,
    or with new values (often only the link and what the person receives
    change).
 2. **Each ready template**: its name and the values it needs (`variables`,
